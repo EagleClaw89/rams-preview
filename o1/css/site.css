@@ -95,7 +95,7 @@ button{font:inherit;color:inherit}
   .menu-open .menu-btn span:nth-child(2){opacity:0}
   .menu-open .menu-btn span:nth-child(3){top:23px;transform:rotate(-45deg)}
   .menu-open{overflow:hidden}
-  .menu-open .hdr{background:#07070a}
+  .menu-open .hdr,.menu-open .hdr.is-stuck{background:#07070a;-webkit-backdrop-filter:none;backdrop-filter:none}
   html:not(.js) .hdr{position:relative;height:auto;flex-wrap:wrap;padding-block:8px;background:#07070a}
   html:not(.js) .nav{flex-wrap:wrap}
 }
