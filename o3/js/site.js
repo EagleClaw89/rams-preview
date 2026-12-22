@@ -12,7 +12,7 @@
      "soft" = the club says "early November" rather than a fixed day. */
   var PROGRAMS = {
     lacrosse:   { name: 'Lacrosse',        page: 'lacrosse.html',   open: '11-01', close: '02-15', soft: 'early November',
-                  tiers: [{ to: '12-31', price: 175, label: 'early bird' }, { to: '02-15', price: 190 }] },
+                  tiers: [{ to: '12-31', price: 185, label: 'early bird' }, { to: '02-15', price: 210 }] },
     spirit:     { name: 'Cheer & Pom',     page: 'spirit.html',     open: '04-01', close: '05-31', tiers: [] },
     tackle:     { name: 'Tackle Football', page: 'football.html',   open: '05-01', close: '07-15',
                   tiers: [{ to: '05-31', price: 160, label: 'early bird' }, { to: '06-30', price: 210 }, { to: '07-15', price: 260 }] },

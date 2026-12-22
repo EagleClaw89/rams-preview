@@ -91,7 +91,7 @@
     if (openNow.length) {
       var parts = openNow.map(function (k) {
         var w = WIN[k], extra = '';
-        if (k === 'lacrosse' && now.getMonth() + 1 >= 11) extra = ' Early bird is $175 through Dec 31.';
+        if (k === 'lacrosse' && now.getMonth() + 1 >= 11) extra = ' Early bird is $185 through Dec 31.';
         return '<a href="' + k + '.html#register">' + w.name + ' sign-ups are open</a> until ' + w.close + '.' + extra;
       });
       bar.innerHTML = parts.join(' ');

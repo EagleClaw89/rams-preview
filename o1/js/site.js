@@ -30,7 +30,7 @@
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var SPORTS = [
     { id: 'lacrosse', name: 'Lacrosse', open: [11, 1], openTxt: 'early Nov', close: [2, 15],
-      tiers: [{ l: 'early bird', p: '$175', until: [12, 31] }, { l: 'regular', p: '$190', until: [2, 15] }] },
+      tiers: [{ l: 'early bird', p: '$185', until: [12, 31] }, { l: 'regular', p: '$210', until: [2, 15] }] },
     { id: 'spirit', name: 'Spirit Team', open: [4, 1], close: [5, 31], tiers: [] },
     { id: 'football', name: 'Football', open: [5, 1], close: [7, 15],
       tiers: [{ l: 'tackle early bird', p: '$160', until: [5, 31] }, { l: 'tackle', p: '$210', until: [6, 30] }, { l: 'tackle', p: '$260', until: [7, 15] }] },
