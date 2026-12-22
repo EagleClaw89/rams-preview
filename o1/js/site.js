@@ -192,7 +192,10 @@
     var rio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
-    rv.forEach(function (el) { rio.observe(el); });
+    // content is only hidden once this script is running, so a slow or failed script never leaves a blank page
+    rv.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in'); });
+    root.classList.add('rv-on');
+    rv.forEach(function (el) { if (!el.classList.contains('in')) rio.observe(el); });
     setTimeout(function () { rv.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < window.innerHeight) el.classList.add('in'); }); }, 1200);
     if (window.matchMedia('(hover: none)').matches) {
       var lio = new IntersectionObserver(function (es) {

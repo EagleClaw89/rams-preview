@@ -112,7 +112,7 @@
       label.textContent = lead.p.name + ' registration is open' + detail;
       el.classList.add('is-open');
     } else {
-      label.textContent = 'Next up: ' + lead.p.name + ' registration ' + lead.opensText.toLowerCase();
+      label.textContent = 'Next up: ' + lead.p.name + ' registration ' + lead.opensText.replace(/^Opens/, 'opens');
     }
     el.setAttribute('href', lead.p.page + '#register');
   });
@@ -271,9 +271,28 @@
     });
   });
 
-  /* ---------- Scroll reveal ---------- */
+  /* ---------- "All 4 options" pill: tuck away while scrolling down so it never sits on what you're reading ---------- */
+  (function () {
+    var root = document.documentElement, last = window.pageYOffset, tick = false;
+    window.addEventListener('scroll', function () {
+      if (tick) return; tick = true;
+      requestAnimationFrame(function () {
+        var y = window.pageYOffset, max = root.scrollHeight - window.innerHeight;
+        if (window.innerWidth >= 960 || y < 120 || y > max - 70) root.classList.remove('pill-away');
+        else if (y > last + 4) root.classList.add('pill-away');
+        else if (y < last - 4) root.classList.remove('pill-away');
+        last = y; tick = false;
+      });
+    }, { passive: true });
+  })();
+
+  /* ---------- Scroll reveal ----------
+     The hidden start state only applies once this script is running (class "rv"),
+     so content is never stuck invisible if the script is slow or fails to load. */
   var revs = document.querySelectorAll('.reveal');
   var show = function (el) { el.classList.add('in'); };
+  each('.reveal', function (el) { if (el.getBoundingClientRect().top < window.innerHeight) show(el); });
+  document.documentElement.classList.add('rv');
   if (calm || !('IntersectionObserver' in window)) {
     each('.reveal', show);
   } else {

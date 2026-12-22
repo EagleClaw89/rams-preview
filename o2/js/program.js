@@ -1,6 +1,8 @@
 /* Future Owasso Rams — "Game Day Program" (option 2). Small, dependency-free. */
 (function () {
   'use strict';
+  window.__forReady = true;
+  if (!/\bjs\b/.test(document.documentElement.className)) document.documentElement.className += ' js'; /* script arrived after the no-JS fallback fired */
   var d = document, w = window;
   var reduce = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var each = function (sel, fn, root) { Array.prototype.forEach.call((root || d).querySelectorAll(sel), fn); };
