@@ -395,6 +395,24 @@ a:hover > .print, .print:hover { transform: rotate(0deg) scale(1.015); }
 }
 .clip--std .frame__win { aspect-ratio: 960 / 712; }
 .clip--std { max-width: 520px; }
+/* round 2: portrait-native clips, per-clip credits, 3-up rows */
+.clip--tall { max-width: 340px; }
+.clip--tall .frame__win { aspect-ratio: 9 / 16; }
+.clip__credit { display: block; margin-top: 9px; font: 400 .68rem/1.4 var(--varsity); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-l); }
+.sec:not(.sec--ink) .clip__credit { color: var(--maroon); }
+.film + .film { margin-top: 48px; }
+@media (min-width: 701px) {
+  .clip--span { grid-column: 1 / -1; }
+  .clip--span:not(.clip--tall) { max-width: 760px; }
+  .film + .film { margin-top: 64px; }
+}
+@media (min-width: 820px) {
+  .film--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+}
+@media (min-width: 980px) {
+  .film--mix { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.9fr); gap: 40px; align-items: center; }
+  .film--mix .clip--span { grid-column: auto; max-width: none; }
+}
 
 /* ---------- scrapbook ---------- */
 .scrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; align-items: start; padding-top: 10px; }

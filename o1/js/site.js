@@ -180,6 +180,7 @@
     if (!dots.length) return;
     function upd() {
       var i = Math.round(sc.scrollLeft / (items[0].offsetWidth + 14));
+      if (sc.scrollLeft >= sc.scrollWidth - sc.clientWidth - 4) i = items.length - 1;
       dots.forEach(function (d, k) { d.classList.toggle('on', k === Math.min(i, dots.length - 1)); });
     }
     sc.addEventListener('scroll', upd, { passive: true }); upd();

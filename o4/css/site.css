@@ -536,6 +536,24 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .clips .story:nth-child(2) { transform: rotate(2deg); margin-top: 26px; }
 @media (min-width: 900px) { .clips { grid-template-columns: 1fr 1fr 1.5fr; gap: 40px; } .clips .story--wide { grid-column: auto; align-self: center; transform: rotate(1.5deg); } }
 @media (max-width: 480px) { .clips .story figcaption b { font-size: 24px; } .clips .story figcaption span { font-size: 13px; } }
+/* clips: 16:9 "film" card (picture on top, caption below), two-up film grid, four-up grid */
+.clips .story--film { grid-column: span 2; aspect-ratio: auto; }
+.clips .story--film > video { aspect-ratio: 16 / 9; }
+.clips .story--split figcaption { padding: 14px 16px 16px; }
+.clips .story--split figcaption b { font-size: 34px; }
+.clips .story:nth-child(3):not(.story--wide) { transform: rotate(-1deg); }
+.clips--film { grid-template-columns: 1fr; }
+.clips--film .story--film { grid-column: auto; }
+.clips--film .story:first-child { transform: rotate(-1deg); }
+.clips--film .story:nth-child(2) { transform: rotate(1deg); margin-top: 0; }
+.clips--4 .story:nth-child(4) { transform: rotate(1.5deg); margin-top: 26px; }
+@media (min-width: 900px) {
+  .clips .story--film { grid-column: auto; align-self: center; transform: rotate(1.5deg); }
+  .clips--film { grid-template-columns: 1fr 1fr; }
+  .clips--film .story:nth-child(2) { margin-top: 26px; }
+  .clips--4 { grid-template-columns: repeat(4, 1fr); gap: 30px; }
+}
+@media (max-width: 480px) { .clips .story--split figcaption b { font-size: 26px; } }
 
 /* CTA band */
 .cta { text-align: center; overflow: hidden; }
